@@ -1,0 +1,93 @@
+html {
+    background-color: #0f0311;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 640px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    color: #dfa417;
+    text-align: center;
+}
+
+h2 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+a {
+    color: #dfa417;
+}
+
+.photo-with-text {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.photo-with-text img {
+    display: block;
+    width: 100%;
+}
+
+.photo-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 65%;
+    padding: 0.5rem;
+    background-color: #241109;
+    border: 1px solid #ae6e1f;
+    text-align: center;
+}
+
+.photo-title h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.photo-title p {
+    margin: 0.25rem 0 0;
+    font-size: 1rem;
+}
+
+.song-lists {
+    margin: 2rem auto;
+    padding: 1.25rem;
+    background-color: #241109;
+    border: 1px solid #ae6e1f;
+    text-align: left;
+}
+
+.song-lists li {
+    margin: 0.35rem 0;
+}
+
+.award-section, .quote-section {
+    margin: 2rem auto;
+    padding: 1.25rem;
+    background-color: #381711;
+    border: 1px solid #ae6e1f;
+    text-align: left;
+}
+
+.award-section img {
+    display: block;
+    width: 400px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.youtube-video {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 1rem auto;
+    border: 1px solid #ae6e1f;
+}
