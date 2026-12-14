@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanye West Quote Generator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #171613;
+      color: #f6efe1;
+      --accent: #ffc36b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; }
+
+    main {
+      max-width: 68rem;
+      margin: auto;
+      padding: clamp(2rem, 8vw, 6rem) clamp(1rem, 5vw, 3rem);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      margin: 0 0 2rem;
+      font-size: clamp(2.65rem, 9vw, 6.5rem);
+      letter-spacing: -0.075em;
+      line-height: 0.95;
+    }
+
+    h1 span, a { color: var(--accent); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 1.25rem;
+    }
+
+    .result, .trivia {
+      padding: clamp(1.25rem, 5vw, 3rem);
+      background: #24221e;
+      border: 1px solid #60594e;
+      border-top: 4px solid var(--accent);
+      border-radius: 0.5rem;
+    }
+
+    .result {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 15rem;
+    }
+
+    figure { margin: 0; }
+
+    blockquote {
+      margin: 0 0 1.25rem;
+      font: clamp(1.6rem, 4vw, 2.75rem)/1.15 Georgia, serif;
+    }
+
+    figcaption, details p { color: #d5c8b5; }
+
+    button {
+      margin-top: 1rem;
+      font: inherit;
+      font-weight: 650;
+      color: #171613;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      cursor: pointer;
+    }
+
+    button:hover { background: #ffd598; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .trivia { padding: 1.25rem; }
+
+    .trivia h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    details {
+      padding-block: 0.75rem;
+      border-top: 1px solid #60594e;
+    }
+
+    details:last-child { padding-bottom: 0; }
+    details p { margin: 0.5rem 0 0; }
+    summary { cursor: pointer; }
+    summary:hover { color: var(--accent); }
+
+    @media (max-width: 44rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back-link" href="fromscratch.html">← Back to From Scratch</a>
+    <h1>Kanye West<br><span>Quote Generator</span></h1>
+
+    <div class="layout">
+      <div>
+        <section class="result" aria-label="Quote" aria-live="polite" aria-atomic="true">
+          <figure>
+            <blockquote id="quote"></blockquote>
+            <figcaption>
+              <span id="attribution"></span> · <a id="source"></a>
+            </figcaption>
+          </figure>
+        </section>
+        <button type="button" id="new-quote">New quote</button>
+      </div>
+
+      <aside class="trivia" aria-labelledby="trivia-heading">
+        <h2 id="trivia-heading">Kanye trivia</h2>
+        <details>
+          <summary>Which song did Kanye record with his jaw wired shut?</summary>
+          <p>“Through the Wire.” <a href="https://www.grammy.com/news/feature-kanye-west-turns-40-808s-graduation-and-beyond/">Recording Academy</a></p>
+        </details>
+        <details>
+          <summary>What Grammy did <i>The College Dropout</i> win in 2005?</summary>
+          <p>Best Rap Album. <a href="https://www.grammy.com/awards/categories/best-rap-album/2005/">Recording Academy</a></p>
+        </details>
+        <details>
+          <summary>Which three album covers feature Dropout Bear?</summary>
+          <p><i>The College Dropout</i>, <i>Late Registration</i>, and <i>Graduation</i>. <a href="https://www.complex.com/music/a/insanul-ahmed/kanye-west-college-dropout-things-you-didnt-know">Complex</a></p>
+        </details>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const quotes = [
+      {
+        text: 'You have to believe in your flyness and conquer your shyness.',
+        source: 'CBS News interview, 2009',
+        url: 'https://www.cbsnews.com/news/kanye-west-pens-words-of-wisdom/'
+      },
+      {
+        text: 'For me, giving up is way harder than trying.',
+        source: '“Champion,” 2007',
+        url: 'https://www.academia.edu/67256324/Fight_the_Power_Subversion_in_the_Oral_Tradition_of_African_American_Art'
+      },
+      {
+        text: 'I’m a creative genius, and there’s no other way to word it.',
+        source: 'Jimmy Kimmel Live!, 2013',
+        url: 'https://thegrio.com/2013/11/20/are-we-over-kanye-west/'
+      },
+      {
+        text: 'So you’re gonna love me or you’re gonna hate me, but I’m gonna be me.',
+        source: 'Jimmy Kimmel Live! transcript, 2013',
+        url: 'https://readdork.com/lyrics/kanye-west-2013-jimmy-kimmel-interview-part-1'
+      },
+      {
+        text: 'You need to appreciate every moment.',
+        source: 'Grammy acceptance speech, 2005',
+        url: 'https://speakola.com/arts/kanye-west-grammy-acceptance-2005'
+      },
+      {
+        text: 'I guess we’ll never know.',
+        source: 'Grammy acceptance speech, 2005',
+        url: 'https://www.grammy.com/video/2005-grammys-speech-kanye-west-wins-best-rap-album/'
+      },
+      {
+        text: 'I wish I was in a room full of mirrors so I could be surrounded by winners.',
+        attribution: 'Viral quote attributed to Kanye West',
+        source: 'Unverified attribution',
+        url: 'https://www.reddit.com/r/Kanye/comments/ot9eop/a_collection_of_kanyes_most_iconic_tweets/'
+      },
+      {
+        text: 'I hate when I’m on a flight and I wake up with a water bottle next to me like oh great now I gotta be responsible for this water bottle',
+        source: 'Archived tweet',
+        url: 'https://dss-edit.com/nupod17/erasure/KanyeTweets.pdf#page=10'
+      },
+      {
+        text: 'Fur pillows are hard to actually sleep on',
+        source: 'Tweet, 2010',
+        url: 'https://www.westword.com/arts-culture/kanye-west-the-noob-prince-of-twitter-check-out-our-ten-favorite-tweets-from-this-weekend-5817890/'
+      },
+      {
+        text: 'Sometimes I get emotional over fonts',
+        source: 'Tweet, via NHPR',
+        url: 'https://www.nhpr.org/national/2012-05-28/in-stitches-kanye-tweets'
+      },
+      {
+        text: 'I specifically ordered Persian rugs with cherub imagery!!!',
+        source: 'Tweet, via TIME',
+        url: 'https://content.time.com/time/specials/packages/printout/0,29239,2058946_2059109_2059101,00.html'
+      },
+      {
+        text: 'FRENCH FRIES ARE THE DEVIL',
+        source: 'Tweet, via Flow Magazine',
+        url: 'https://www.flowfestival.com/current/uploads/2021/03/FlowMag_2011_low-res.pdf#page=38'
+      },
+      {
+        text: 'I’m nice at ping pong',
+        source: 'Tweet, 2018',
+        url: 'https://news.sky.com/story/kanye-west-and-donald-trump-rekindle-their-bromance-in-twitter-love-in-11346865'
+      },
+      {
+        text: 'McDonald’s is my favorite restaurant',
+        source: 'Tweet, 2018',
+        url: 'https://www.thedrum.com/opinion/kanye-stand-the-heat-how-burger-king-uk-went-viral-with-just-three-words'
+      },
+      {
+        text: 'Lil Baby my favorite rapper but won’t do a song wit me',
+        source: 'Tweet, 2020',
+        url: 'https://allhiphop.com/news/lil-baby-says-miscommunication-ruined-kanye-collaboration/'
+      },
+      {
+        text: 'sometimes we all need hugs',
+        source: 'Tweet, 2018',
+        url: 'https://yecombinator.com/years/2018'
+      },
+      {
+        text: 'style is genderless',
+        source: 'Tweet, 2018',
+        url: 'https://stacker.com/stories/celebrities/top-50-kanye-west-tweets-he-rejoined-twitter/'
+      },
+      {
+        text: 'distraction is the enemy of vision',
+        source: 'Tweet, 2018',
+        url: 'https://stacker.com/stories/celebrities/top-50-kanye-west-tweets-he-rejoined-twitter/'
+      },
+      {
+        text: 'all you have to be is yourself',
+        source: 'Tweet, 2018',
+        url: 'https://stacker.com/stories/celebrities/top-50-kanye-west-tweets-he-rejoined-twitter/'
+      },
+      {
+        text: 'everything you do in life stems from either fear or love',
+        source: 'Tweet, 2018',
+        url: 'https://stacker.com/stories/celebrities/top-50-kanye-west-tweets-he-rejoined-twitter/'
+      },
+      {
+        text: 'How Sway?!',
+        source: 'Sway in the Morning, 2013',
+        url: 'https://y105music.com/7-unforgettable-quotes-kanye-west-added-to-the-hip-hop-lexicon/'
+      },
+      {
+        text: 'I am a proud non-reader of books',
+        source: 'Reuters interview, 2009, via PAPER',
+        url: 'https://www.papermag.com/kanye-west-reading-books'
+      }
+    ];
+
+    const quote = document.querySelector('#quote');
+    const attribution = document.querySelector('#attribution');
+    const source = document.querySelector('#source');
+    let remaining = [...quotes];
+    let currentQuote;
+
+    function showNextQuote() {
+      if (remaining.length === 0) {
+        // Keep the last quote out of the first draw of the new round.
+        remaining = quotes.filter(entry => entry !== currentQuote);
+        const index = Math.floor(Math.random() * remaining.length);
+        const [nextQuote] = remaining.splice(index, 1);
+        remaining.push(currentQuote);
+        currentQuote = nextQuote;
+      } else {
+        const index = Math.floor(Math.random() * remaining.length);
+        [currentQuote] = remaining.splice(index, 1);
+      }
+
+      quote.textContent = '“' + currentQuote.text + '”';
+      attribution.textContent = currentQuote.attribution ?? 'Kanye West';
+      source.textContent = currentQuote.source;
+      source.href = currentQuote.url;
+    }
+
+    document.querySelector('#new-quote').addEventListener('click', showNextQuote);
+    showNextQuote();
+  </script>
+</body>
+</html>
