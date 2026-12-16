@@ -5,20 +5,20 @@ html {
 body {
     font-family: Arial, sans-serif;
     max-width: 640px;
-    margin: 2rem auto;
-    padding: 0 1rem;
+    margin: 32px auto;
+    padding: 0 16px;
     color: #dfa417;
     text-align: center;
 }
 
 h2 {
-    margin: 0 0 1rem;
-    font-size: 1.5rem;
+    margin: 0 0 16px;
+    font-size: 24px;
     text-align: center;
 }
 
 a {
-    color: #dfa417;
+    color: inherit;
 }
 
 .photo-with-text {
@@ -34,11 +34,11 @@ a {
 
 .photo-title {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    inset: 0;
+    margin: auto;
+    height: fit-content;
     width: 65%;
-    padding: 0.5rem;
+    padding: 8px;
     background-color: #241109;
     border: 1px solid #ae6e1f;
     text-align: center;
@@ -46,32 +46,28 @@ a {
 
 .photo-title h1 {
     margin: 0;
-    font-size: 2rem;
+    font-size: 32px;
 }
 
 .photo-title p {
-    margin: 0.25rem 0 0;
-    font-size: 1rem;
+    margin: 4px 0 0;
+    font-size: 16px;
 }
 
-.song-lists {
-    margin: 2rem auto;
-    padding: 1.25rem;
+.song-lists, .award-section, .quote-section {
+    margin: 32px auto;
+    padding: 20px;
     background-color: #241109;
     border: 1px solid #ae6e1f;
     text-align: left;
 }
 
 .song-lists li {
-    margin: 0.35rem 0;
+    margin: 6px 0;
 }
 
 .award-section, .quote-section {
-    margin: 2rem auto;
-    padding: 1.25rem;
     background-color: #381711;
-    border: 1px solid #ae6e1f;
-    text-align: left;
 }
 
 .award-section img {
@@ -88,6 +84,6 @@ a {
     max-width: 560px;
     height: auto;
     aspect-ratio: 16 / 9;
-    margin: 1rem auto;
+    margin: 16px auto;
     border: 1px solid #ae6e1f;
 }
