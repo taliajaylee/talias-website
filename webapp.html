@@ -80,7 +80,27 @@
       cursor: pointer;
     }
 
-    button:hover { background: #ffd598; }
+    .secondary {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0 12px; }
+    [hidden] { display: none; }
+
+    #round {
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    #track { display: flex; gap: 6px; margin-top: 12px; }
+    #track span { flex: 1; height: 5px; background: #60594e; }
+    #track .hit { background: #86dfb6; }
+    #track .miss { background: #ff967f; }
+    #track .active { background: var(--accent); }
+    #feedback { margin: 0 0 10px; font-weight: bold; }
+    button:hover { color: #171613; background: #ffd598; }
 
     :focus-visible {
       outline: 2px solid var(--accent);
@@ -117,14 +137,26 @@
     <div class="layout">
       <div>
         <section class="result" aria-label="Quote" aria-live="polite" aria-atomic="true">
+          <div id="round" hidden>
+            <span id="score"></span>
+            <div id="track" aria-hidden="true"></div>
+          </div>
           <figure>
             <blockquote id="quote"></blockquote>
+            <p id="feedback" hidden></p>
             <figcaption>
               <span id="attribution"></span> · <a id="source"></a>
             </figcaption>
           </figure>
         </section>
-        <button type="button" id="new-quote">New quote</button>
+        <div class="actions">
+          <button id="new-quote">New quote</button>
+          <button id="challenge" class="secondary">Play Tweet or Mic?</button>
+          <button id="tweet" hidden>Tweet</button>
+          <button id="mic" hidden>Mic</button>
+          <button id="next" hidden>Next round →</button>
+          <button id="exit" class="secondary" hidden>Exit game</button>
+        </div>
       </div>
 
       <aside class="trivia" aria-labelledby="trivia-heading">
@@ -279,11 +311,137 @@
         [currentQuote] = remaining.splice(index, 1);
       }
 
-      quote.textContent = '“' + currentQuote.text + '”';
-      attribution.textContent = currentQuote.attribution ?? 'Kanye West';
-      source.textContent = currentQuote.source;
-      source.href = currentQuote.url;
+      displayQuote(currentQuote);
     }
+
+    function displayQuote(entry, reveal = true) {
+      quote.textContent = '“' + entry.text + '”';
+      source.parentElement.hidden = !reveal;
+      attribution.textContent = entry.attribution ?? 'Kanye West';
+      source.textContent = entry.source;
+      source.href = entry.url;
+    }
+
+    const byId = id => document.getElementById(id);
+    const feedback = byId('feedback');
+    const next = byId('next');
+    let questions = [];
+    let results = [];
+
+    function shuffle(entries) {
+      const pool = [...entries];
+      const shuffled = [];
+      while (pool.length) {
+        const index = Math.floor(Math.random() * pool.length);
+        shuffled.push(pool.splice(index, 1)[0]);
+      }
+      return shuffled;
+    }
+
+    // Only the quiz draws from these excerpts.
+    const quizQuotes = [];
+    function addExcerpts(format, source, url, texts) {
+      for (const text of texts) quizQuotes.push({ text, format, source, url });
+    }
+
+    addExcerpts('Tweet', 'Twitter, via Stacker',
+      'https://stacker.com/stories/celebrities/top-50-kanye-west-tweets-he-rejoined-twitter/', [
+        'Never a master. Always a student.',
+        'Free thinking is a super power.',
+        'I no longer have a manager. I can’t be managed.'
+      ]);
+    addExcerpts('Tweet', 'Twitter, via TIME',
+      'https://time.com/archive/6910998/kanye-west-and-his-magical-unstoppable-twitter-feed/', [
+        'Classical music is tight, yo.',
+        'I didn’t want to ruin the magic.',
+        'I had to learn to like small dogs and cigarettes.'
+      ]);
+    addExcerpts('Mic', 'GQ Style Studio interview',
+      'https://www.gq.com/video/watch/kanye-west-doesn-t-care-if-you-hate-him', [
+        'Perfection is ground zero.',
+        'We need to take things to a genius level.',
+        'If you’re given a voice, you have to take that seriously.'
+      ]);
+    addExcerpts('Mic', 'A.P.C. presentation, via GQ',
+      'https://www.gq.com/story/kanye-west-apc-fall-2014-collection-quotes', [
+        'So I’m into this monochromatic thing.',
+        'I can walk places quicker when I’m allowed to use my right leg and my left leg.'
+      ]);
+    addExcerpts('Mic', 'Hot 97, via Interview Magazine',
+      'https://www.interviewmagazine.com/music/listen-kanye-west-sing-stevie-wonder-hot-97', [
+        'Nah man, I just wanted to say I love you.'
+      ]);
+
+    const decks = { Tweet: [], Mic: [] };
+    function startGame() {
+      if (!decks.Tweet.length) {
+        for (const format of ['Tweet', 'Mic']) {
+          decks[format] = shuffle(quizQuotes.filter(entry => entry.format === format));
+        }
+      }
+      questions = shuffle([...decks.Tweet.splice(0, 3), ...decks.Mic.splice(0, 3)]);
+      results = [];
+      byId('new-quote').hidden = byId('challenge').hidden = true;
+      byId('round').hidden = byId('exit').hidden = false;
+      ask();
+    }
+
+    function updateScore(round) {
+      const points = results.filter(Boolean).length;
+      byId('score').textContent = 'Round ' + round + ' of ' + questions.length + ' · Score ' + points;
+      const track = byId('track');
+      track.replaceChildren();
+      questions.forEach((entry, i) => {
+        const mark = document.createElement('span');
+        if (i < results.length) mark.className = results[i] ? 'hit' : 'miss';
+        else if (i === results.length && next.hidden) mark.className = 'active';
+        track.append(mark);
+      });
+      return points;
+    }
+
+    function ask() {
+      next.hidden = true;
+      byId('tweet').hidden = byId('mic').hidden = false;
+      displayQuote(questions[results.length], false);
+      feedback.hidden = false;
+      feedback.textContent = 'Did he tweet it or say it out loud?';
+      updateScore(results.length + 1);
+      byId('tweet').focus();
+    }
+
+    function guess(choice) {
+      if (!next.hidden) return;
+      const entry = questions[results.length];
+      const correct = choice === entry.format;
+      results.push(correct);
+      displayQuote(entry);
+      byId('tweet').hidden = byId('mic').hidden = true;
+      next.hidden = false;
+      const points = updateScore(results.length);
+      const finished = results.length === questions.length;
+      feedback.textContent = (correct ? 'Correct! ' : 'Missed it. ') +
+        (entry.format === 'Tweet' ? 'He tweeted it.' : 'He said it out loud.');
+      if (finished) {
+        feedback.textContent += ' Final score ' + points + '/' + questions.length +
+          (points === questions.length ? ' — Perfect game!' : '.');
+      }
+      next.textContent = finished ? 'Play again' : 'Next round →';
+      next.focus();
+    }
+
+    byId('challenge').onclick = startGame;
+    byId('tweet').onclick = () => guess('Tweet');
+    byId('mic').onclick = () => guess('Mic');
+    next.onclick = () => results.length === questions.length ? startGame() : ask();
+    byId('exit').onclick = () => {
+      for (const id of ['round', 'feedback', 'tweet', 'mic', 'next', 'exit']) {
+        byId(id).hidden = true;
+      }
+      byId('new-quote').hidden = byId('challenge').hidden = false;
+      displayQuote(currentQuote);
+      byId('challenge').focus();
+    };
 
     document.querySelector('#new-quote').addEventListener('click', showNextQuote);
     showNextQuote();
